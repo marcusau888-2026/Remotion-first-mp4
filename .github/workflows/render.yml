@@ -1,0 +1,18 @@
+name: Render MP4
+on: workflow_dispatch
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+      - run: npm install
+      - run: npx remotion render src/index.jsx First out/video.mp4
+      - uses: actions/upload-artifact@v7
+        with:
+          name: my-video
+          path: out/video.mp4
